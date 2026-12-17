@@ -1,0 +1,291 @@
+:root {
+  --text: #1f2933;
+  --muted: #616e7c;
+  --line: #d9dee4;
+  --surface: #ffffff;
+  --page: #f4f6f8;
+  --accent: #1d5fbf;
+  --accent-soft: #e3edfb;
+  --danger: #b42318;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 1200px;
+  min-height: 100vh;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  background: var(--page);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+}
+
+/* Header */
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.toolbar h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.toolbar-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* Month grid */
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.weekdays,
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.weekdays span {
+  padding: 6px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.grid {
+  flex: 1;
+  grid-auto-rows: minmax(110px, 1fr);
+  gap: 1px;
+  border: 1px solid var(--line);
+  background: var(--line);
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 4px;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.day.other-month {
+  background: var(--page);
+}
+
+.day.other-month .day-number {
+  color: var(--muted);
+}
+
+.day-number {
+  align-self: flex-start;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  font-size: 0.875rem;
+}
+
+.day .day-number:hover {
+  background: var(--accent-soft);
+}
+
+.day.today .day-number {
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Basis 0 keeps busy days from stretching the row; the list scrolls instead. */
+.events {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+}
+
+.event {
+  flex: none;
+  width: 100%;
+  padding: 3px 6px;
+  border-color: transparent;
+  border-radius: 4px;
+  background: var(--accent-soft);
+  font-size: 0.8rem;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.event:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Event modal */
+
+dialog {
+  width: min(460px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  padding: 20px;
+  border: 0;
+  border-radius: 10px;
+  color: var(--text);
+  overflow-y: auto;
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 45%);
+}
+
+dialog h2 {
+  margin: 0 0 16px;
+  font-size: 1.25rem;
+}
+
+.field {
+  flex: 1;
+  min-width: 0;
+  margin-bottom: 14px;
+}
+
+.field-row {
+  display: flex;
+  gap: 12px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.875rem;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #7b8794;
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field [aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+.error {
+  margin: 4px 0 0;
+  color: var(--danger);
+  font-size: 0.85rem;
+}
+
+.error:empty {
+  display: none;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.danger {
+  margin-right: auto;
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+/* Phones */
+
+@media (max-width: 600px) {
+  body {
+    padding: 8px;
+  }
+
+  .toolbar h1 {
+    width: 100%;
+    font-size: 1.25rem;
+  }
+
+  .toolbar-actions {
+    width: 100%;
+  }
+
+  #add-event {
+    margin-left: auto;
+  }
+
+  .weekdays span {
+    padding: 4px 0;
+    font-size: 0.75rem;
+  }
+
+  .day {
+    padding: 2px;
+  }
+
+  .event {
+    padding: 5px 3px;
+    font-size: 0.7rem;
+  }
+
+  .field-row {
+    flex-direction: column;
+    gap: 0;
+  }
+}
